@@ -1,0 +1,36 @@
+{
+  "comment": "Shared test vectors for the three SDKs. Webhook: the server's own unit test (server/tests/webhooks_test.cpp) and the example client's (examples/python). App handshake: HMAC-SHA256(secret, \"<t>.<session id>\") computed with Python hmac. Digest: RFC 7616 section 3.9.1.",
+  "webhook": [
+    {
+      "secret": "0123456789abcdef-secret",
+      "t": 1700000000,
+      "body": "{\"a\":1}",
+      "header": "t=1700000000,v1=6948a2dc6985c92d09b9edade5c97dce2ba201452d91a72e4a20d35abe4d3420"
+    },
+    {
+      "secret": "example-webhook-secret-0123456789",
+      "t": 1700000000,
+      "body": "{\"events\":[{\"event_id\":\"abc\",\"type\":\"call.cdr\",\"ts\":1700000000123,\"data\":{}}]}",
+      "header": "t=1700000000,v1=d7e8da25915b86e30c98128bfab0deb8cb31a78510d0a787e4e1bccf134cce67"
+    }
+  ],
+  "app_handshake": {
+    "secret": "example-app-secret-0123456789",
+    "t": 1700000000,
+    "session": "s-42",
+    "header": "t=1700000000,v1=03c8c1cb364022cbfc20d9d2ac83aac5779dc052996de4c3528a8cd8e8993434"
+  },
+  "digest": {
+    "username": "Mufasa",
+    "password": "Circle of Life",
+    "realm": "http-auth@example.org",
+    "nonce": "7ypf/xlj9XXwfDPEoM4URrv/xwf94BcCAzFZH4GiTo0v",
+    "cnonce": "f2/wE4q74E6zIJEtWaHKaf5wv/H5QzzpXusqGemxURZJ",
+    "nc": "00000001",
+    "qop": "auth",
+    "method": "GET",
+    "uri": "/dir/index.html",
+    "md5": "8ca523f5e9506fed4657c9700eebdbec",
+    "sha256": "753927fa0e85d155564e2e272a28d1802ca10daf4496794697cf8db5856cb6c1"
+  }
+}
